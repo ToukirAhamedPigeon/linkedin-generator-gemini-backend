@@ -6,9 +6,24 @@ load_dotenv()
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from app.generator import generate_post
+from fastapi.middleware.cors import CORSMiddleware
 
 
 app = FastAPI(title="LinkedIn Post Generator")
+
+origins = [
+    "http://localhost:3000",  # your frontend origin
+    "http://127.0.0.1:3000",
+    "https://linkedinpost.pigeonic.com",
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,        # allow these origins
+    allow_credentials=True,
+    allow_methods=["*"],          # allow all HTTP methods
+    allow_headers=["*"],          # allow all headers
+)
 
 class GenerateRequest(BaseModel):
     topic: str
