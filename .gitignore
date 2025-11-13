@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.env
+env/
+venv/
+ENV/
+env.bak/
+*.sqlite3
+
+# VS Code
+.vscode/
+
+# Docker
+*.dockerignore
+*.log
+
+# Byte-compiled / Cache
+*.egg-info/
+*.egg
+*.pytest_cache/
